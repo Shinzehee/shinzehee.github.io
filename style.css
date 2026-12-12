@@ -162,7 +162,7 @@ summary {
 }
 
 .project-title {
-  margin-bottom: 250px;
+  margin-bottom: 200px;
 }
 
 .design {
@@ -220,6 +220,10 @@ summary {
   max-width: 100%;
   height: auto;
   display: block;
+}
+
+.project-title {
+  margin-bottom: 100px;
 }
 
 
