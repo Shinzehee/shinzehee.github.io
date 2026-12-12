@@ -165,8 +165,7 @@ summary {
 .work-item .project-title {
   font-size: 10px;
   color: #212121;
-  margin: 0;
-  margin-bottom: 50px;
+  margin: 0 0 100px;
   text-align: center;
 }
 
