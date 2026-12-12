@@ -96,8 +96,8 @@ summary {
 .work #work-detail-image {
   display: block;
   margin: 20px auto 0;
-  width: 40%;
-  max-width: 40%;
+  width: 45%;
+  max-width: 45%;
   height: auto;
 }
 
@@ -157,7 +157,7 @@ summary {
 .work-item img {
   display: block;
   margin: 20px auto 12px;
-  width: 40%;
+  width: 45%;
   height: auto;
 }
 
