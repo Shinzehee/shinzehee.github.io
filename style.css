@@ -158,8 +158,11 @@ summary {
 .work-item .project-title {
   font-size: 16px;
   color: #212121;
-  margin-bottom: 100px;
   text-align: center;
+}
+
+.project-title {
+  margin-bottom: 100px;
 }
 
 .design {
