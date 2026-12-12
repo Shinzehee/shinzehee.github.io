@@ -182,19 +182,19 @@ summary {
 @media screen and (max-width: 768px) {
 
   body {
-    margin: 20px;
+    margin: 15px;
     font-size: 14px;
   }
 
   .jaeheeshincontent {
   margin-top: 20px;
-  font-size: 12px;
+  font-size: 14px;
 }
 
   a {
   color: #B2B2B2;
   text-decoration: none;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .work-item img {
@@ -207,7 +207,7 @@ summary {
 
 .website {
   color:#000;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .work {
@@ -217,7 +217,7 @@ summary {
 
 .top {
   position: fixed;
-  font-size: 12px;
+  font-size: 14px;
   color: #000;
   right: 30px;
   bottom: 30px;
@@ -258,19 +258,19 @@ summary {
 #detail-title {
   width: 100%;
   text-align: center;
-  font-size: 12px;
+  font-size: 14px;
   margin-top: 0px;
 }
 
 #detail-description {
   width: 100%;
   text-align: center;
-  font-size: 10px;
+  font-size: 14px;
   margin-top: -15px !important;
 }
 
 .work #detail-title {
-  font-size: 12px;
+  font-size: 14px;
   margin-top: 10px;
 }
 
