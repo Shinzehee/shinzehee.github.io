@@ -182,7 +182,7 @@ summary {
 @media screen and (max-width: 768px) {
 
   body {
-    margin: 30px;
+    margin: 20px;
     font-size: 14px;
   }
 
@@ -275,7 +275,7 @@ summary {
 }
 
 .work #detail-description {
-  font-size: 10px;
+  font-size: 12px;
   margin-top: 5px !important;
 }
 
