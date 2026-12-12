@@ -155,7 +155,7 @@ summary {
   height: auto;
 }
 
-.work-item .project-title {
+.work-item {
   font-size: 16px;
   color: #212121;
   text-align: center;
