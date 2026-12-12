@@ -33,7 +33,7 @@ a {
 }
 
 .website {
-  color:#000;
+  color:#070707;
 }
 
 .work {
@@ -163,7 +163,7 @@ summary {
 
 .work-item .project-title {
   font-size: 10px;
-  color: #000;
+  color: #070707;
   margin: 0;
   text-align: center;
 }
@@ -207,7 +207,7 @@ summary {
 }
 
 .website {
-  color:#000;
+  color:#070707;
   font-size: 14px;
 }
 
@@ -219,7 +219,7 @@ summary {
 .top {
   position: fixed;
   font-size: 14px;
-  color: #000;
+  color: #070707;
   right: 30px;
   bottom: 30px;
 }
