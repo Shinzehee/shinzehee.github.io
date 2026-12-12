@@ -33,7 +33,7 @@ a {
 }
 
 .website {
-  color:#070707;
+  color:#B2B2B2;
 }
 
 .work {
@@ -183,7 +183,7 @@ summary {
 @media screen and (max-width: 768px) {
 
   body {
-    margin: 18px;
+    margin: 20px;
     font-size: 14px;
   }
 
