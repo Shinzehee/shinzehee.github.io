@@ -8,7 +8,7 @@ body {
     margin: 30px;
     font-size: 16px;
     font-family: "stix-two-text", serif;
-    color:#070707;
+    color:#191919;
     font-style: normal;
     overflow-x: hidden;   /* ← 좌우 스크롤 제거 */
     overflow-y: scroll;   /* ← 세로 스크롤은 항상 표시 */
@@ -34,7 +34,7 @@ a {
 }
 
 .website {
-  color:#070707;
+  color:#191919;
 }
 
 .work {
@@ -164,7 +164,7 @@ summary {
 
 .work-item .project-title {
   font-size: 10px;
-  color: #070707;
+  color: #191919;
   margin: 0;
   text-align: center;
 }
@@ -186,7 +186,7 @@ summary {
   body {
     margin: 20px;
     font-size: 14px;
-    color:#070707;
+    color:#191919;
   }
 
   .jaeheeshincontent {
@@ -209,7 +209,7 @@ summary {
 }
 
 .website {
-  color:#070707;
+  color:#191919;
   font-size: 14px;
 }
 
@@ -221,7 +221,7 @@ summary {
 .top {
   position: fixed;
   font-size: 14px;
-  color: #070707;
+  color: #191919;
   right: 30px;
   bottom: 30px;
 }
