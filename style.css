@@ -175,6 +175,10 @@ summary {
   display: none;
 }
 
+#detail-image {
+  cursor: pointer;
+}
+
 
 /* 모바일 화면 전용 */
 @media screen and (max-width: 768px) {
@@ -292,5 +296,10 @@ summary {
   font-size: 10px;
 }
 
+#detail-image {
+  cursor: pointer;
+}
 
 }
+
+
