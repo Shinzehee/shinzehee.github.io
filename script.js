@@ -79,10 +79,8 @@ categories.forEach(category => {
     if (category.classList.contains("archive")) {
       const target = document.getElementById("arena-01");
 
-      if (category.open) {
+         if (category.open) {
         target.dataset.showingDetail = "false";
-      } else {
-        loadArenaChannel("i-love-bag", "arena-01");
       }
     }
   });
