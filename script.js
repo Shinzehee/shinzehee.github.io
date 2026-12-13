@@ -80,7 +80,6 @@ categories.forEach(category => {
       const target = document.getElementById("arena-01");
 
       if (category.open) {
-        target.innerHTML = "";
         target.dataset.showingDetail = "false";
       } else {
         loadArenaChannel("i-love-bag", "arena-01");
