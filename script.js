@@ -112,20 +112,18 @@ loadArenaChannel("i-love-bag", "arena-01");
 window.addEventListener("popstate", (e) => {
   const target = document.getElementById("arena-01");
 
-   if (e.state?.category === "archive") {
-      document.querySelector(".archive").open = true;
-    }
-    
-    else {
+  if (e.state?.category === "archive" && e.state?.detail) {
+    document.querySelector(".archive").open = true;
+    target.dataset.showingDetail = "true";
+
+  } else {
     target.dataset.showingDetail = "false";
 
     if (e.state?.category === "archive") {
       document.querySelector(".archive").open = true;
-      loadArenaChannel("i-love-bag", "arena-01");
     }
   }
 
-  // 이전 스크롤 위치로 복원
   if (e.state?.scrollY !== undefined) {
     requestAnimationFrame(() => {
       window.scrollTo(0, e.state.scrollY);
