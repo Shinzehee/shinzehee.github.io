@@ -1,6 +1,7 @@
 
 async function loadArenaChannel(channelSlug, targetId) {
   const target = document.getElementById(targetId);
+  target.dataset.showingDetail = "false";
 
   try {
     const response = await fetch(
@@ -16,7 +17,6 @@ async function loadArenaChannel(channelSlug, targetId) {
       .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
 
     target.innerHTML = "";
-    target.dataset.showingDetail = "false";
 
     imageBlocks.forEach(block => {
       const imgUrl = block.image?.display?.url || block.image?.original?.url;
@@ -26,7 +26,6 @@ async function loadArenaChannel(channelSlug, targetId) {
       link.href = "#";
 
       link.addEventListener("click", (e) => {
-        const savedScrollY = window.scrollY;
         e.preventDefault();
 
         const detailHTML = `
@@ -35,19 +34,22 @@ async function loadArenaChannel(channelSlug, targetId) {
           <div id="detail-description">${block.description || ""}</div>
         `;
 
-      history.pushState(
-  { category: "archive", detail: true, scrollY: savedScrollY },
-  "",
-  "#detail"
-);
+        history.pushState(
+          { category: "archive", detailHTML },
+          "",
+          "#detail"
+        );
 
         target.dataset.showingDetail = "true";
         target.innerHTML = detailHTML;
-        window.scrollTo(0, 0);
 
-        target.querySelector("#detail-image").addEventListener("click", () => {
+        const detailImage = target.querySelector("#detail-image");
+
+        detailImage.addEventListener("click", () => {
           history.back();
         });
+
+        window.scrollTo(0, 0);
       });
 
       const img = document.createElement("img");
@@ -80,7 +82,10 @@ categories.forEach(category => {
       const target = document.getElementById("arena-01");
 
       if (category.open) {
+        target.innerHTML = "";
         target.dataset.showingDetail = "false";
+      } else {
+        loadArenaChannel("i-love-bag", "arena-01");
       }
     }
   });
@@ -90,10 +95,10 @@ categories.forEach(category => {
     if (category.open) {
       window.scrollTo(0, 0);
       history.pushState(
-    { category: category.className },
-    "",
-    location.href
-  );
+        { category: category.className },
+        "",
+        location.href
+      );
 
       categories.forEach(other => {
         if (other !== category) {
@@ -112,21 +117,35 @@ loadArenaChannel("i-love-bag", "arena-01");
 window.addEventListener("popstate", (e) => {
   const target = document.getElementById("arena-01");
 
-  if (e.state?.category === "archive" && e.state?.detail) {
-    document.querySelector(".archive").open = true;
-    target.dataset.showingDetail = "true";
+  // 모든 카테고리 닫기
+  categories.forEach(category => {
+    category.open = false;
+  });
 
-  } else {
-    target.dataset.showingDetail = "false";
+  // 이전 기록이 카테고리라면 해당 카테고리 열기
+  if (e.state?.category) {
+    const category = document.querySelector(
+      `.${e.state.category}`
+    );
 
-    if (e.state?.category === "archive") {
-      document.querySelector(".archive").open = true;
+    if (category) {
+      category.open = true;
     }
   }
 
-  if (e.state?.scrollY !== undefined) {
-    requestAnimationFrame(() => {
-      window.scrollTo(0, e.state.scrollY);
-    });
+  // Archive 상세 화면 복원
+  if (e.state?.detailHTML) {
+    target.dataset.showingDetail = "true";
+    target.innerHTML = e.state.detailHTML;
+    window.scrollTo(0, 0);
+    document.querySelector(".archive").open = true;
+  } else {
+    target.dataset.showingDetail = "false";
+
+    if (target.querySelector("#detail-image")) {
+      loadArenaChannel("i-love-bag", "arena-01");
+    }
   }
+
+  window.scrollTo(0, 0);
 });
