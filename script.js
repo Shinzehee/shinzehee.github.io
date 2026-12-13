@@ -26,6 +26,7 @@ async function loadArenaChannel(channelSlug, targetId) {
       link.href = "#";
 
       link.addEventListener("click", (e) => {
+        const savedScrollY = window.scrollY;
         e.preventDefault();
 
         const detailHTML = `
@@ -34,11 +35,11 @@ async function loadArenaChannel(channelSlug, targetId) {
           <div id="detail-description">${block.description || ""}</div>
         `;
 
-        history.pushState(
-          { category: "archive", detail: true },
-          "",
-          "#detail"
-        );
+      history.pushState(
+  { category: "archive", detail: true, scrollY: savedScrollY },
+  "",
+  "#detail"
+);
 
         target.dataset.showingDetail = "true";
         target.innerHTML = detailHTML;
@@ -117,7 +118,7 @@ window.addEventListener("popstate", (e) => {
   if (e.state?.category === "archive" && e.state?.detail) {
     document.querySelector(".archive").open = true;
     target.dataset.showingDetail = "true";
-    // 상세 화면은 현재 DOM에 유지
+
   } else {
     target.dataset.showingDetail = "false";
 
@@ -127,5 +128,10 @@ window.addEventListener("popstate", (e) => {
     }
   }
 
-  window.scrollTo(0, 0);
+  // 이전 스크롤 위치로 복원
+  if (e.state?.scrollY !== undefined) {
+    requestAnimationFrame(() => {
+      window.scrollTo(0, e.state.scrollY);
+    });
+  }
 });
