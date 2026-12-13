@@ -1,11 +1,10 @@
-
 async function loadArenaChannel(channelSlug, targetId) {
   const target = document.getElementById(targetId);
   target.dataset.showingDetail = "false";
 
   try {
     const response = await fetch(
-      `https://api.are.na/v2/channels/${channelSlug}/contents?per=100`
+      https://api.are.na/v2/channels/${channelSlug}/contents?per=100
     );
 
     if (!response.ok) throw new Error("Are.na API error");
@@ -42,13 +41,6 @@ async function loadArenaChannel(channelSlug, targetId) {
 
         target.dataset.showingDetail = "true";
         target.innerHTML = detailHTML;
-
-        const detailImage = target.querySelector("#detail-image");
-
-        detailImage.addEventListener("click", () => {
-          history.back();
-        });
-
         window.scrollTo(0, 0);
       });
 
@@ -95,10 +87,10 @@ categories.forEach(category => {
     if (category.open) {
       window.scrollTo(0, 0);
       history.pushState(
-        { category: category.className },
-        "",
-        location.href
-      );
+    { category: category.className },
+    "",
+    location.href
+  );
 
       categories.forEach(other => {
         if (other !== category) {
@@ -125,7 +117,7 @@ window.addEventListener("popstate", (e) => {
   // 이전 기록이 카테고리라면 해당 카테고리 열기
   if (e.state?.category) {
     const category = document.querySelector(
-      `.${e.state.category}`
+      .${e.state.category}
     );
 
     if (category) {
