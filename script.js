@@ -25,38 +25,31 @@ async function loadArenaChannel(channelSlug, targetId) {
       link.href = "#";
 
       link.addEventListener("click", (e) => {
-        e.preventDefault();
+  e.preventDefault();
 
-        const detailHTML = `
-          <img id="detail-image" src="${imgUrl}" alt="">
-          <div id="detail-title">${block.title || ""}</div>
-          <div id="detail-description">${block.description || ""}</div>
-        `;
+  const detailHTML = `
+    <img id="detail-image" src="${imgUrl}" alt="">
+    <div id="detail-title">${block.title || ""}</div>
+    <div id="detail-description">${block.description || ""}</div>
+  `;
 
-        history.pushState(
-          { category: "archive", detailHTML },
-          "",
-          "#detail"
-        );
+  history.pushState(
+    { category: "archive", detailHTML },
+    "",
+    "#detail"
+  );
 
-        target.dataset.showingDetail = "true";
-        target.innerHTML = detailHTML;
-        window.scrollTo(0, 0);
-      });
+  target.dataset.showingDetail = "true";
+  target.innerHTML = detailHTML;
 
-      const img = document.createElement("img");
-      img.src = imgUrl;
-      img.alt = block.title || "Are.na image";
+  const detailImage = target.querySelector("#detail-image");
 
-      link.appendChild(img);
-      target.appendChild(link);
-    });
+  detailImage.addEventListener("click", () => {
+    history.back();
+  });
 
-  } catch (error) {
-    console.error("Are.na 이미지 로딩 실패:", error);
-    target.innerHTML = "<p>이미지를 불러오지 못했습니다.</p>";
-  }
-}
+  window.scrollTo(0, 0);
+});
 
 
 
@@ -131,13 +124,14 @@ window.addEventListener("popstate", (e) => {
     target.innerHTML = e.state.detailHTML;
     window.scrollTo(0, 0);
     document.querySelector(".archive").open = true;
-  } else {
-    target.dataset.showingDetail = "false";
+ } else {
+  target.dataset.showingDetail = "false";
 
-    if (target.querySelector("#detail-image")) {
-      loadArenaChannel("i-love-bag", "arena-01");
-    }
+  if (e.state?.category === "archive") {
+    loadArenaChannel("i-love-bag", "arena-01");
+    document.querySelector(".archive").open = true;
   }
+}
 
   window.scrollTo(0, 0);
 });
