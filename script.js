@@ -79,7 +79,7 @@ categories.forEach(category => {
     if (category.classList.contains("archive")) {
       const target = document.getElementById("arena-01");
 
-         if (category.open) {
+      if (category.open) {
         target.dataset.showingDetail = "false";
       }
     }
@@ -112,11 +112,11 @@ loadArenaChannel("i-love-bag", "arena-01");
 window.addEventListener("popstate", (e) => {
   const target = document.getElementById("arena-01");
 
-  if (e.state?.category === "archive" && e.state?.detail) {
-    document.querySelector(".archive").open = true;
-    target.dataset.showingDetail = "true";
-
-  } else {
+   if (e.state?.category === "archive") {
+      document.querySelector(".archive").open = true;
+    }
+    
+    else {
     target.dataset.showingDetail = "false";
 
     if (e.state?.category === "archive") {
